@@ -167,9 +167,9 @@ bool tree_sitter_antt_external_scanner_scan(void *payload, TSLexer *lexer, const
     Scanner *scanner = payload;
     bool in_recovery = valid[ERROR_SENTINEL];
     // Where a mark may stand, a declaration is beginning, so the layout has been read.
-    if (!in_recovery && !valid[INSTANCE]) return scan_layout(scanner, lexer, valid);
+    if (!in_recovery && !valid[INSTANCE] && !valid[INSTANCES]) return scan_layout(scanner, lexer, valid);
     while (is_blank(lexer->lookahead)) lexer->advance(lexer, true);
-    if (!in_recovery && valid[INSTANCE] && (lexer->lookahead == 'i' || lexer->lookahead == 'p')) {
+    if (!in_recovery && (valid[INSTANCE] || valid[INSTANCES]) && (lexer->lookahead == 'i' || lexer->lookahead == 'p')) {
         return scan_mark(lexer, valid);
     }
     if (!in_recovery && valid[FROM] && lexer->lookahead == 'f') return scan_from(scanner, lexer);
